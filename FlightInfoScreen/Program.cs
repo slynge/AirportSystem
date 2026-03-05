@@ -14,14 +14,16 @@ class Program {
 		await using var channel = await connection.CreateChannelAsync();
 		
 		// Declaring queue for each flight info screen.
-		// The queue will then be bound to the exchange for the departures that the API
-		// will publish to every time a new request is received by the API.
+		// The queue will then be bound to the exchange for the flights that the API Controller
+		// will publish to every time a new request is received by the API Controller.
 		var queue = await channel.QueueDeclareAsync();
 		string queueName = queue.QueueName;
 		await channel.QueueBindAsync(queueName, "flights", string.Empty);
 
 		// Declaring a consumer with the use of the channel.
 		// This means there is now a channel between the consumer and the queue. 
+		var consumer = new AsyncEventingBasicConsumer(channel);
+		
 		// We also specify an event handler, which will activate every time
 		// a publishing is received by the queue and subsequently pulled by the consumer.
 		// The event handler consists of:
@@ -29,7 +31,6 @@ class Program {
 		//  2. Convert data to json.
 		//  3. Deserialize json to flights.
 		//  4. Print flight board for the flights.
-		var consumer = new AsyncEventingBasicConsumer(channel);
 		consumer.ReceivedAsync += (model, ea) => {
 			byte[] body = ea.Body.ToArray();
 			string json = Encoding.UTF8.GetString(body);
@@ -58,7 +59,7 @@ class Program {
 		string bottom = "╚══════════╩════════════════════╩══════════════════════╩════════╩══════════════╝";
 
 		Console.ForegroundColor = ConsoleColor.Yellow;
-		Console.WriteLine("\n  ✈  DEPARTURES / AFGANGE");
+		Console.WriteLine("\n FLIGHTS");
 		Console.ResetColor();
 
 		Console.WriteLine(border);
