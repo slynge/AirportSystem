@@ -1,6 +1,5 @@
 ﻿using System.Text;
 using System.Text.Json;
-using AirportWebApi.Models;
 using Models;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
@@ -8,7 +7,7 @@ using RabbitMQ.Client.Events;
 namespace FlightInfoScreen;
 
 class Program {
-	static async Task Main(string[] args) {
+	public static async Task Main(string[] args) {
 		// Creating rabbitMQ factory, connection and channel.
 		var factory = new ConnectionFactory{HostName = "localhost"};
 		await using var connection = await factory.CreateConnectionAsync();
@@ -26,8 +25,10 @@ class Program {
 		// We also specify an event handler, which will activate every time
 		// a publishing is received by the queue and subsequently pulled by the consumer.
 		// The event handler consists of:
-		//	1. Get data from body
-		//  2. 
+		//	1. Get data from body.
+		//  2. Convert data to json.
+		//  3. Deserialize json to flights.
+		//  4. Print flight board for the flights.
 		var consumer = new AsyncEventingBasicConsumer(channel);
 		consumer.ReceivedAsync += (model, ea) => {
 			byte[] body = ea.Body.ToArray();

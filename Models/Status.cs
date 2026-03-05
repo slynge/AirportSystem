@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Serialization;
 
-namespace AirportWebApi.Models;
+namespace Models;
 
 public enum Status {
 	[JsonStringEnumMemberName("On Time")]

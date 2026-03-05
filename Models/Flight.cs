@@ -1,5 +1,4 @@
-﻿using AirportWebApi.Models;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 
 namespace Models;
 [PrimaryKey("FlightNumber")]
