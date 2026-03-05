@@ -2,6 +2,10 @@
 Microsoft Visual Studio Solution File, Format Version 12.00
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AirportWebApi", "AirportWebApi\AirportWebApi.csproj", "{4D6625FE-9A49-4051-AECF-69786CFDE650}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FlightInfoScreen", "FlightInfoScreen\FlightInfoScreen.csproj", "{E1F7BD23-7D4E-41AC-BF1B-4551C915A714}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Models", "Models\Models.csproj", "{805339A7-8680-40B6-9277-1D41E796A73D}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -12,5 +16,13 @@ Global
 		{4D6625FE-9A49-4051-AECF-69786CFDE650}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4D6625FE-9A49-4051-AECF-69786CFDE650}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4D6625FE-9A49-4051-AECF-69786CFDE650}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E1F7BD23-7D4E-41AC-BF1B-4551C915A714}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E1F7BD23-7D4E-41AC-BF1B-4551C915A714}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E1F7BD23-7D4E-41AC-BF1B-4551C915A714}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E1F7BD23-7D4E-41AC-BF1B-4551C915A714}.Release|Any CPU.Build.0 = Release|Any CPU
+		{805339A7-8680-40B6-9277-1D41E796A73D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{805339A7-8680-40B6-9277-1D41E796A73D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{805339A7-8680-40B6-9277-1D41E796A73D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{805339A7-8680-40B6-9277-1D41E796A73D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
