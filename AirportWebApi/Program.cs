@@ -6,6 +6,7 @@ public class Program {
 
 		// Add services to the container.
 		builder.Services.AddAuthorization();
+		builder.Services.AddControllers(); // TILFØJET: Registrerer controller-services i DI-containeren.
 
 		// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 		builder.Services.AddOpenApi();
@@ -20,6 +21,8 @@ public class Program {
 		app.UseHttpsRedirection();
 
 		app.UseAuthorization();
+		
+		app.MapControllers(); // TILFØJET: Sørger for at ruterne i jeres controllere faktisk bliver fundet.
 		
 		app.Run();
 	}
