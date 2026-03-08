@@ -16,9 +16,10 @@ class Program {
 		// Declaring queue for each flight info screen.
 		// The queue will then be bound to the exchange for the flights that the API Controller
 		// will publish to every time a new request is received by the API Controller.
+		// The routing key is an argument that is picked through the terminal. It serves as a topic for the queue.
 		var queue = await channel.QueueDeclareAsync();
 		string queueName = queue.QueueName;
-		await channel.QueueBindAsync(queueName, "flights", string.Empty);
+		await channel.QueueBindAsync(queueName, "flights", args[0]);
 
 		// Declaring a consumer with the use of the channel.
 		// This means there is now a channel between the consumer and the queue. 
@@ -28,14 +29,16 @@ class Program {
 		// a publishing is received by the queue and subsequently pulled by the consumer.
 		// The event handler consists of:
 		//	1. Get data from body.
-		//  2. Convert data to json.
-		//  3. Deserialize json to flights.
-		//  4. Print flight board for the flights.
+		//  2. Get routing key which is the topic
+		//  3. Convert data to json.
+		//  4. Deserialize json to flights of the specific topic.
+		//  5. Print flight board for the flights of the specific topic.
 		consumer.ReceivedAsync += (model, ea) => {
 			byte[] body = ea.Body.ToArray();
+			string topic = ea.RoutingKey.Split(".")[1];
 			string json = Encoding.UTF8.GetString(body);
 			var flights = JsonSerializer.Deserialize<List<Flight>>(json);
-			PrintFlightBoard(flights);
+			PrintFlightBoard(flights, topic);
 			return Task.CompletedTask;
 		};
 		
@@ -48,7 +51,7 @@ class Program {
 	}
 
 	// Tak til claude code for at lave denne print funktion.
-	private static void PrintFlightBoard(List<Flight>? flights) {
+	private static void PrintFlightBoard(List<Flight>? flights, string topic) {
 		if (flights is null) {
 			Console.WriteLine("Fejl i data.");
 			return;
@@ -59,7 +62,7 @@ class Program {
 		string bottom = "╚══════════╩════════════════════╩══════════════════════╩════════╩══════════════╝";
 
 		Console.ForegroundColor = ConsoleColor.Yellow;
-		Console.WriteLine("\n FLIGHTS");
+		Console.WriteLine($"\n {topic.ToUpper()} FLIGHTS");
 		Console.ResetColor();
 
 		Console.WriteLine(border);
@@ -70,10 +73,10 @@ class Program {
 
 		foreach (var f in flights) {
 			string flight      = f.FlightNumber.PadRight(8);
-			string destination  = f.Destination.PadRight(18);
-			string departure    = f.DepartureTime.ToString("dd MMM yyyy  HH:mm").PadRight(20);
-			string gate         = f.Gate.PadRight(6);
-			string status       = f.Status.ToString().PadRight(12);
+			string? destination  = f.Destination?.PadRight(18);
+			string? departure    = f.DepartureTime?.ToString("dd MMM yyyy  HH:mm").PadRight(20);
+			string? gate         = f.Gate?.PadRight(6);
+			string? status       = f.Status?.ToString().PadRight(12);
 
 			ConsoleColor statusColor = f.Status switch {
 				Status.ON_TIME   => ConsoleColor.Green,

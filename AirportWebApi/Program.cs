@@ -31,8 +31,8 @@ public class Program {
 		
 		// Declaring exchange for the incoming requests to the api.
 		// A request will be handled in the API Controller, which will publish an update
-		// to the flight info screens in a fanout - so a publisher/subscriber pattern. 
-		await channel.ExchangeDeclareAsync("flights", ExchangeType.Fanout);
+		// to the flight info screens in a topic-basic publish/subscriber pattern. 
+		await channel.ExchangeDeclareAsync("flights", ExchangeType.Topic);
 		
 		// Dependency injecting the channel, so the API Controller can access the channel and
 		// therefore publish updates to the exchange.
